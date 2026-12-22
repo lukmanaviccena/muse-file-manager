@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1796913974670,
+      "tag": "0001_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796913974670,
+      "tag": "0002_snapshot_table_replaces_scaffold_entries",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796913974670,
+      "tag": "0003_seed_current_snapshot_carried_from_previous_file_manager",
+      "breakpoints": true
+    }
+  ]
+}

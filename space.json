@@ -1,0 +1,8 @@
+{
+  "description": "A read-only file manager for browsing the Muse workspace folder, with global search, type filters, and a preview dialog for documents, Markdown, code, audio, and video files.",
+  "entry": "client/dist/index.html",
+  "name": "Muse File Manager",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "muse-file-manager"
+}

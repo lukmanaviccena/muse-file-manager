@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* shadcn-style tokens the beui.dev components are written against,
+     mapped onto this page's semantic palette. */
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--text);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--text);
+  --color-muted: var(--surface-2);
+  --color-muted-foreground: var(--dim);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--on-accent);
+  --color-secondary: var(--surface-2);
+  --color-secondary-foreground: var(--text);
+  --color-accent: var(--surface-2);
+  --color-accent-foreground: var(--text);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--accent);
+
+  /* beui.dev theme tokens (from the @beui/theme registry item). */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --color-border-strong: var(--border-strong);
+  --color-neon: var(--neon);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-marquee-vertical: marquee-vertical 30s linear infinite;
+  --animate-shimmer: shimmer 2.5s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes marquee-vertical {
+    from { transform: translateY(0); }
+    to { transform: translateY(-50%); }
+  }
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+}
+
+/* Drive-style dark theme (ReUI Drive reference): near-black surfaces,
+   hairline borders, white primary actions. Dark only, by design. */
+:root {
+  color-scheme: dark;
+  --bg: #0a0a0a;
+  --surface: #151515;
+  --surface-2: #232323;
+  --text: #f5f5f5;
+  --dim: #a1a1a1;
+  --border: #262626;
+  --accent: #ffffff;
+  --accent-soft: #262626;
+  --on-accent: #0a0a0a;
+  --good: #4ade80;
+  --good-soft: #12291c;
+  --warn: #fbbf24;
+  --warn-soft: #2b2110;
+  --bad: #f87171;
+  --radius: 12px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+
+  /* beui.dev theme vars, dark. */
+  --border-strong: rgb(255 255 255 / 0.12);
+  --neon: oklch(80% 0.22 145);
+  --success: oklch(70% 0.18 155);
+  --warning: oklch(78% 0.18 75);
+  --glass-bg: rgb(24 24 24 / 0.55);
+  --glass-border: rgb(255 255 255 / 0.08);
+  --glass-strong-bg: rgb(28 28 28 / 0.6);
+  --glass-thin-bg: rgb(21 21 21 / 0.45);
+}
+
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+  }
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}
+
+/* Row hover unity — deliberately UNLAYERED: the platform base stylesheet
+   paints a currentColor wash (background-image, 9% on hover / 16% on
+   active, zero-specificity :where rules) onto whichever individual
+   button the pointer is over. Inside a file-manager row that made the
+   hovered part stand out from the rest of its row — the name button
+   brighter than the chevron beside it, the table's name cell brighter
+   than the row around it — no matter how the row's own colours were
+   unified. Rows marked .fm-row are single hover units: the row owns
+   the hover background and colour, so the per-button wash is removed
+   inside them. Standalone buttons (toolbar, dialogs) keep the wash. */
+.fm-row button:hover,
+.fm-row button:active {
+  background-image: none;
+}
+
+/* Same wash removal for the other beui surfaces whose hover is owned by
+   the component itself, not by the individual button under the cursor:
+   the file tree's rows (their gliding selection pill is the hover), the
+   morph select's trigger and options (their gliding highlight is the
+   hover), and the breadcrumb's overflow button. Without this the
+   platform wash lit only the part under the pointer on top of the
+   component's own hover, so the two effects fought. */
+.fm-file-tree button:hover,
+.fm-file-tree button:active,
+.fm-morph-select button:hover,
+.fm-morph-select button:active,
+.fm-breadcrumb button:hover,
+.fm-breadcrumb button:active {
+  background-image: none;
+}
+
+/* Keyboard cursor in the file table: the row name button the arrow keys
+   have landed on shows a ring. :focus-visible keeps this a keyboard-only
+   affordance — mouse clicks focus the button too, but browsers do not
+   match :focus-visible for them, so clicking looks unchanged. */
+[data-fm-row]:focus-visible {
+  outline: 2px solid var(--dim);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Dialog overlays are not controls: they must never react to hover.
+   They used to be a full-screen <button> ("Close preview"), so the
+   platform's per-button hover wash (and its stronger :active wash)
+   painted the whole backdrop whenever the pointer rested on it —
+   the overlay visibly lightened on hover and again on click, which
+   read as a broken dialog. The overlay is now a plain div (closing
+   stays on the X button and Escape), and this rule pins its colour
+   so no hover state can ever repaint it. */
+.fm-dialog-overlay,
+.fm-dialog-overlay:hover,
+.fm-dialog-overlay:active {
+  background-image: none;
+  cursor: default;
+}

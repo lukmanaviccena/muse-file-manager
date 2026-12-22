@@ -1,0 +1,10 @@
+node_modules/
+client/dist/
+.server-build/
+.space-build/
+*.db
+*.sqlite
+*.sqlite3
+.env
+.DS_Store
+__pycache__/
